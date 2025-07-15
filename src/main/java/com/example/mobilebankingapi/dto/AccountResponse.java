@@ -1,8 +1,5 @@
 package com.example.mobilebankingapi.dto;
 
-import com.example.mobilebankingapi.domain.AccountType;
-import com.example.mobilebankingapi.domain.Customer;
-
 import java.math.BigDecimal;
 
 public record AccountResponse(
@@ -11,6 +8,7 @@ public record AccountResponse(
         BigDecimal balance,
         CustomerReponse customer,
         AccountTypeResponse accountType,
+        SegmentResponse segmentResponse,
         Boolean isDeleted
 ) {
 }

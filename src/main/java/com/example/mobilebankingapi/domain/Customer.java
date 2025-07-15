@@ -31,12 +31,16 @@ public class Customer {
     private String remark;
 
     @Column(nullable = false)
+    private String nationalId;
+
+    @Column(nullable = false)
     private Boolean isDeleted;
 
     @OneToMany(mappedBy = "customer")
     private List<Account> accounts;
 
-    @OneToOne(mappedBy = "customer", cascade = CascadeType.ALL)
+    @OneToOne(mappedBy = "customer", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @PrimaryKeyJoinColumn
     private KYC kyc;
+
 }

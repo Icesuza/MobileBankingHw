@@ -7,6 +7,7 @@ import com.example.mobilebankingapi.dto.UpdateCustomerRequest;
 import java.util.List;
 
 public interface CustomerService {
+    void disableByPhone(String phone);
     CustomerReponse updateCustomerByPhone(String phone, UpdateCustomerRequest updateCustomerRequest);
     void deleteCustomerByPhone(String phone);
     CustomerReponse createCustomer(CreateCustomerRequest createCustomerRequest);

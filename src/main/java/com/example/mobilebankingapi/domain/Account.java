@@ -34,4 +34,8 @@ public class Account {
     @ManyToOne(optional = false)
     @JoinColumn(name = "accountType_id", nullable = false)
     private AccountType accountType;
+
+    @ManyToOne
+    @JoinColumn(name = "segment_id")
+    private Segment segment;
 }

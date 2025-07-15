@@ -10,6 +10,7 @@ public record CreateAccountRequest(
     String accountCurrency,
     BigDecimal balance,
     Integer customer_id,
-    Integer accType_id
+    Integer accType_id,
+    Integer segment_id
 ) {
 }

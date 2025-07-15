@@ -19,9 +19,6 @@ public class TransactionType {
     @Column(nullable = false)
     private String type;
 
-    @Column(nullable = false)
-    private Date date;
-
     @OneToMany(mappedBy = "transactionType")
     private List<Transaction> transactions;
 }

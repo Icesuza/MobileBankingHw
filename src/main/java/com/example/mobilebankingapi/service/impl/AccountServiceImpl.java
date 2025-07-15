@@ -3,14 +3,15 @@ package com.example.mobilebankingapi.service.impl;
 import com.example.mobilebankingapi.domain.Account;
 import com.example.mobilebankingapi.domain.AccountType;
 import com.example.mobilebankingapi.domain.Customer;
+import com.example.mobilebankingapi.domain.Segment;
 import com.example.mobilebankingapi.dto.AccountResponse;
 import com.example.mobilebankingapi.dto.CreateAccountRequest;
+import com.example.mobilebankingapi.dto.CreateSegmentRequest;
 import com.example.mobilebankingapi.dto.UpdateAccountRequest;
 import com.example.mobilebankingapi.mapper.AccountMapper;
-import com.example.mobilebankingapi.repository.AccountRepository;
-import com.example.mobilebankingapi.repository.AccountTypeRepository;
-import com.example.mobilebankingapi.repository.CustomerRepository;
+import com.example.mobilebankingapi.repository.*;
 import com.example.mobilebankingapi.service.AccountService;
+import com.example.mobilebankingapi.service.SegmentService;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -26,6 +27,8 @@ public class AccountServiceImpl implements AccountService {
     private final CustomerRepository customerRepository;
     private final AccountTypeRepository accountTypeRepository;
     private final AccountMapper accountMapper;
+    private final SegmentService segmentService;
+    private final SegmentRepository segmentRepository;
 
 
     @Override
@@ -54,9 +57,13 @@ public class AccountServiceImpl implements AccountService {
         AccountType accountType = accountTypeRepository.findById(accountTypeId)
                 .orElseThrow(() -> new EntityNotFoundException("Account type not found"));
 
+        Segment segment = segmentRepository.findById(createAccountRequest.segment_id())
+                .orElseThrow(() -> new EntityNotFoundException("Segment not found"));
+
         Account account = accountMapper.toAccount(createAccountRequest);
         account.setCustomer(customer);
         account.setAccountType(accountType);
+        account.setSegment(segment);
         account.setIsDeleted(false);
         Account savedAccount = accountRepository.save(account);
         return accountMapper.fromAccount(savedAccount);

@@ -9,6 +9,8 @@ public record CreateCustomerRequest(
         String gender,
         String email,
         String phone,
-        String remark
+        String remark,
+        @NotBlank(message = "national id is required")
+        String nationalId
 ) {
 }

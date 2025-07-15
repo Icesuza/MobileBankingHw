@@ -11,8 +11,9 @@ public class KYC {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private Integer id;
-    private String nationalCardId;
+    @Column(nullable = false)
     private Boolean isDeleted;
+    @Column(nullable = false)
     private Boolean isVerified;
 
     @OneToOne

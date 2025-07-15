@@ -44,4 +44,10 @@ public class CustomerController {
     public CustomerReponse getCustomerByPhone(@PathVariable String phone) {
         return customerService.findByPhone(phone);
     }
+
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PutMapping("/{phone}")
+    public void disableByPhone(@PathVariable String phone) {
+        customerService.disableByPhone(phone);
+    }
 }

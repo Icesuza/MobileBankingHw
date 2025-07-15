@@ -13,5 +13,6 @@ public interface AccountMapper {
     AccountResponse fromAccount(Account account);
     @Mapping(target = "customer.id", source = "customer_id")
     @Mapping(target = "accountType.id", source = "accType_id")
+    @Mapping(target = "segment.id", source = "segment_id")
     Account toAccount(CreateAccountRequest createAccountRequest);
 }
