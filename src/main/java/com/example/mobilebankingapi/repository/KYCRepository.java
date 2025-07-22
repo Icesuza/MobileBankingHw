@@ -13,4 +13,5 @@ public interface KYCRepository extends CrudRepository<KYC, Integer> {
     """)
     void verifiedByCustomerId(Integer id);
     boolean existsByCustomerId(Integer id);
+    boolean existsByNationalCardId(String nationalCardId);
 }

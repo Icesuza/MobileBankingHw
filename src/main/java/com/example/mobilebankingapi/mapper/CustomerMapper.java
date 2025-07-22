@@ -16,5 +16,6 @@ public interface CustomerMapper {
     //return is the converted data
     //parameter is source data
     CustomerReponse fromCustomer(Customer customer);
+    @Mapping(source = "customerSegment", target = "customerSegment.segment")
     Customer toCustomer(CreateCustomerRequest customerRequest);
 }

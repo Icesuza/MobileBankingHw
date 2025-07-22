@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
+
 @Entity
 @Data
 @NoArgsConstructor
@@ -15,20 +17,20 @@ public class Transaction {
     private Integer id;
 
     @Column(nullable = false)
-    private Double amount;
+    private BigDecimal amount;
 
-    @Column(columnDefinition = "TEXT")
-    private String remarks;
+    @Column(length = 50)
+    private String remark;
 
-    @ManyToOne
-    @JoinColumn(name = "tsType_id", nullable = false)
+    @Column(nullable = false)
+    private Boolean isDeleted;
+
+    @ManyToOne(optional = false)
     private TransactionType transactionType;
 
-    @ManyToOne
-    @JoinColumn(name = "sender_id")
+    @ManyToOne(optional = false)
     private Account sender;
 
-    @ManyToOne
-    @JoinColumn(name = "receiver_id")
+    @ManyToOne(optional = false)
     private Account receiver;
 }

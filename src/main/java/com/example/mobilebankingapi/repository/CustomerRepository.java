@@ -14,19 +14,19 @@ public interface CustomerRepository extends JpaRepository<Customer, Integer> {
     @Modifying
     @Query(value = """
         UPDATE Customer c SET c.isDeleted = TRUE
-            WHERE c.phone = :phone
+            WHERE c.phoneNumber = :phone
     """)
     void disableByPhone(String phone);
 
     @Query(value = """
         SELECT EXISTS (SELECT c
                  from Customer c
-                          WHERE c.phone = ?1)
+                          WHERE c.phoneNumber = ?1)
         """)
     boolean isExistsByPhone(String phone);
 
     boolean existsByEmail(String email);
-    boolean existsByPhone(String phone);
-    Optional<Customer> findByPhone(String phone);
-    Optional<Customer> findByPhoneAndIsDeletedFalse(String phone);
+    boolean existsByPhoneNumber(String phone);
+    Optional<Customer> findByPhoneNumber(String phone);
+    Optional<Customer> findByPhoneNumberAndIsDeletedFalse(String phone);
 }

@@ -7,8 +7,8 @@ import org.yaml.snakeyaml.events.Event;
 import java.util.Optional;
 
 public interface AccountRepository extends JpaRepository<Account, Integer> {
-    Boolean existsByAccountNumber(String accountNumber);
-    Boolean existsByCustomer_Id(Integer customerId);
-    Optional<Account> findByAccountNumber(String accountNumber);
+    boolean existsByActNo(String accountNumber);
+    boolean existsByCustomer_Id(Integer customerId);
+    Optional<Account> findByActNo(String accountNumber);
     Optional<Account> findByCustomerId(Integer customerId);
 }

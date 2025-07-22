@@ -15,13 +15,15 @@ public class Segment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @ManyToOne
-    @JoinColumn(name = "segmentType_id", nullable = false)
-    private SegmentType segmentType;
+    @Column(nullable = false, unique = true, length = 100)
+    private String segment;
+
+    @Column(columnDefinition = "TEXT")
+    private String description;
 
     @Column(nullable = false)
-    Boolean isDeleted;
+    private Boolean isDeleted;
 
-    @OneToMany(mappedBy = "segment")
-    private List<Account> accounts;
+    @OneToMany(mappedBy = "customerSegment", fetch = FetchType.EAGER)
+    private List<Customer> customers;
 }

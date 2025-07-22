@@ -6,7 +6,6 @@ import lombok.Builder;
 public record CustomerReponse(
         String fullName,
         String gender,
-        String email,
-        KYCResponse kycResponse
+        String email
 ) {
 }

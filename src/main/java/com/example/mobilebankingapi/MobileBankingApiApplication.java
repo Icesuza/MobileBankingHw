@@ -27,18 +27,18 @@ public class MobileBankingApiApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        Customer customer = new Customer();
-        customer.setGender("Male");
-        customer.setRemark("This is a remark");
-        customer.setFullName("John Doe");
-        customer.setEmail("john@gmail.com");
-        customer.setPhone("0963421334");
-        customer.setNationalId("82473657943");
-        customer.setIsDeleted(false);
-
-        AccountType accountType = new AccountType();
-        accountType.setType("Mobile Saving");
-        accountTypeRepository.save(accountType);
-        customerRepository.save(customer);
+//        Customer customer = new Customer();
+//        customer.setGender("Male");
+//        customer.setRemark("This is a remark");
+//        customer.setFullName("John Doe");
+//        customer.setEmail("john@gmail.com");
+//        customer.setPhone("0963421334");
+//        customer.setNationalId("82473657943");
+//        customer.setIsDeleted(false);
+//
+//        AccountType accountType = new AccountType();
+//        accountType.setType("Mobile Saving");
+//        accountTypeRepository.save(accountType);
+//        customerRepository.save(customer);
     }
 }

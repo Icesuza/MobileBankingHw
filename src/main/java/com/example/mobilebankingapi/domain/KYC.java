@@ -9,14 +9,18 @@ import lombok.NoArgsConstructor;
 @Entity
 public class KYC {
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     private Integer id;
-    @Column(nullable = false)
-    private Boolean isDeleted;
+
+    @Column(unique = true, nullable = false, length = 12)
+    private String nationalCardId;
+
     @Column(nullable = false)
     private Boolean isVerified;
 
-    @OneToOne
+    @Column(nullable = false)
+    private Boolean isDeleted;
+
+    @OneToOne(optional = false)
     @MapsId
     @JoinColumn(name = "cust_id")
     private Customer customer;

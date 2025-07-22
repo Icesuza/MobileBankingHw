@@ -15,27 +15,31 @@ public class Account {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(unique = true, nullable = false, length = 20)
-    private String accountNumber;
+    @Column(unique = true, nullable = false, length = 32)
+    private String actNo;
 
     @Column(nullable = false, length = 50)
-    private String accountCurrency;
+    private String actName;
 
-    @Column(nullable = false, precision = 18, scale = 2)
+    @Column(nullable = false, length = 50)
+    private String actCurrency;
+
+    @Column(nullable = false)
     private BigDecimal balance;
+
+    @Column(nullable = false)
+    private BigDecimal overLimit;
+
+    @Column(nullable = false)
+    private Boolean isHide;
 
     @Column(nullable = false)
     private Boolean isDeleted;
 
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "customer_id", nullable = false)
+    @ManyToOne
+    @JoinColumn(nullable = false, name = "cust_id", referencedColumnName = "id")
     private Customer customer;
 
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "accountType_id", nullable = false)
-    private AccountType accountType;
-
     @ManyToOne
-    @JoinColumn(name = "segment_id")
-    private Segment segment;
+    private AccountType accountType;
 }
